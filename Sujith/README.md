@@ -10,43 +10,44 @@ The evaluation set contains 32 scored questions (`S2-001` to `S2-032`), comprisi
 ## Directory structure
 
 ```text
-scripts/
+Sujith/
 ├── README.md
-├── requirements.txt                 # to be added
-├── .env.example                     # to be added; placeholders only
-├── .env                             # local credentials: NEVER submit
-├── collect_questions.py
-├── build_eval_records.py
-├── evaluate_batch.py
-├── summarize_results.py
-├── test_error_handling.py
-├── test_missing_messages.py
-├── test_set/
-│   ├── question_candidates.csv      # 32 scored questions and 4 probes
-│   └── eval_records.json            # Ragas input: scored questions only
-├── raw_responses/
-│   └── batch/                        # saved context and chat API responses
-└── results/
-    ├── batch_ragas_scores.csv
-    ├── batch_ragas_scores.json
-    ├── batch_ragas_failures.json
-    ├── offline_summary.txt
-    ├── error_handling_tests.json
-    └── error_handling_missing_messages.json
+├── requirements.txt
+├── .gitignore
+└── scripts/
+    ├── .env                             # private local credentials; never commit
+    ├── collect_questions.py
+    ├── build_eval_records.py
+    ├── evaluate_batch.py
+    ├── summarize_results.py
+    ├── test_error_handling.py
+    ├── test_missing_messages.py
+    ├── test_set/
+    │   ├── question_candidates.csv      # 32 scored questions and 4 probes
+    │   └── eval_records.json            # Ragas input: scored questions only
+    ├── raw_responses/
+    │   └── batch/                      # 72 saved context and chat JSON responses
+    └── results/
+        ├── batch_ragas_scores.csv
+        ├── batch_ragas_scores.json
+        ├── batch_ragas_failures.json
+        ├── offline_summary.txt
+        ├── error_handling_tests.json
+        └── error_handling_missing_messages.json
 ```
 
 ## Requirements and configuration
 
-Run commands in **Windows Anaconda Prompt** from inside `scripts/`.
+Run all commands below in **Windows Anaconda Prompt** from inside `Sujith/scripts/`. Paths in the workflow and output-file list are relative to this directory.
 
 ```cmd
 conda activate suro
-python -m pip install -r requirements.txt
+python -m pip install -r ..\requirements.txt
 ```
 
-Create a local `.env` from `.env.example` and provide valid, authorized credentials and model configuration for the LiteratureExplorer API and the Lehmus AI judge. The configuration variables used by the scripts are `RAG_BASE_URL`, `RAG_API_KEY`, `LEHMUS_BASE_URL`, `LEHMUS_API_KEY`, `LEHMUS_JUDGE_MODEL`, `LEHMUS_EMBED_MODEL`, and `LEHMUS_JUDGE_MAX_TOKENS`. Access to the university network/VPN may be required for Lehmus.
+Configure a private local `Sujith/scripts/.env` file with valid, authorized credentials and model configuration for the LiteratureExplorer API and the Lehmus AI judge. The configuration variables used by the scripts are `RAG_BASE_URL`, `RAG_API_KEY`, `LEHMUS_BASE_URL`, `LEHMUS_API_KEY`, `LEHMUS_JUDGE_MODEL`, `LEHMUS_EMBED_MODEL`, and `LEHMUS_JUDGE_MAX_TOKENS`. Access to the university network/VPN may be required for Lehmus.
 
-`requirements.txt` and `.env.example` are prepared separately; until they are added, use the already configured `suro` environment and private `.env`.
+The scripts load credentials from the local `.env` file. Never commit or submit `.env` or actual API credentials; `.env` is excluded by `Sujith/.gitignore`.
 
 ## Reproducing the workflow
 
