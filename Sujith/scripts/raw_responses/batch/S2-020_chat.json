@@ -1,0 +1,66 @@
+{
+  "question_id": "S2-020",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.312,
+  "response": {
+    "id": "chatcmpl-db0b88b9-9ad4-4201-817a-ffc127e9afb1",
+    "object": "chat.completion",
+    "created": 1795696958,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide specific details about ChatDev's communication architecture and how it relates to the failure types described in \"Why Do Multi-Agent LLM Systems Fail?\". However, it does mention that failures in ChatDev stem from the MAS’s design for interpreting specifications and that improving agent role specifications can increase the success rate. This suggests that communication issues might be a part of the System Design Issues (FC1) or Inter-Agent Misalignment (FC2) failure categories. For a more detailed understanding, one would need to refer to the specific sections of the document that discuss ChatDev's architecture and its impact on failure modes."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1584,
+      "completion_tokens": 132,
+      "total_tokens": 1716
+    },
+    "contexts": [
+      {
+        "text": "84 85 83 84 84   80   84 84   29   86 84   40   85   75 73   75 74 75 75 73   75 75   28   77 75   26   75 72   70 71 71 71 71 68   71 71   23   72 71   27   71   Number of Failures by Failure Mode - Intervention Comparison Original Prompt Intervention Topology Intervention   1. System Design Issues 2. Interagent Misalignment 3. Verification Issues Failure Category   0   100   200   300   400   Nu m   be r o   f F ai   lu re   s   424   372 355   447   403   376   209   176 169   Distribution of Failures by Main Category - Intervention Comparison Original Prompt Intervention Topology Intervention   Failure Mode Distribution Comparison: Intervention Comparison (AG2)   Figure 11: Effect of prompt and topology interventions on ChatDev as captured by MAST using the automated LLM-as-a-Judge   I Analysis on Multi-Agent Systems with Open-Source Models   In this section, we also provide the analysis of failure modes on MetaGPT and ChatDev frame- works where the underlying LLMs are open-source models.",
+        "score": 0.5980142631890442,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 28
+      },
+      {
+        "text": "For instance, when ChatDev is tasked to create a Wordle game with the prompt a standard wordle game by providing a daily 5-letter... , the generated program uses a fixed word dictionary. Even with a more explicit prompt like ...without having a fixed word bank, and randomly select a new 5-letter word each day , ChatDev still produces code with a fixed list and new errors. This suggests failures stem from the MAS’s design for interpreting specifications. Our intervention studies (Appendix H) show that improving agent role specifications alone yields a +9.4% success rate increase for ChatDev with the same user prompt and LLM (GPT-4o).   FC2. Inter-Agent Misalignment. Failures arise from a breakdown in critical information flow from inter-agent interaction and coordination during execution. �. Insight 2. Solutions focused on context or communication protocols are often insufficient for FC2 failures, which demand deeper ‘social reasoning’ abilities from agents.   FC2 covers failures in agent coordination.",
+        "score": 0.5957268784551368,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 7
+      },
+      {
+        "text": "Interagent Misalignment 3. Verification Issues Failure Category   0   20   40   60   80   100   120   N um   be r    of  F   ai lu   re s   118   38   116   47   30   77   ChatDev MetaGPT   Failure Mode Distribution Comparison: Effect of MAS Framework   Figure 9: Comparison on MAST failure modes and categories on ProgramDev-v2 dataset explained in Section D to analyze MAS architecture effect. GPT-4o is used on two comparative cases, one using ChatDev and the other on MetaGPT.   F Understanding Failures: The Impact of Different LLMs and Agent Architectures   To understand how choices of underlying LLMs and MAS architectures influence failure patterns, we analyze results from our MAST-Data, categorized by MAST in the Figures 8 and 9.   First, we examine the impact of different LLMs by comparing GPT-4o and Claude 3.7 Sonnet within the MetaGPT framework on programming tasks Figure 8. Our findings indicate that GPT-4o exhibits substantially fewer failures in FC1 (System Design Issues, e.g., disobeying task or role specifications) and FC2 (Inter-Agent Misalignment, e.g., issues in coordination or communication) compared to Claude 3.7 Sonnet.",
+        "score": 0.5861540915226412,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 23
+      },
+      {
+        "text": "Intervention Comparison Original Prompt Intervention Topology Intervention   1. System Design Issues 2. Interagent Misalignment 3. Verification Issues Failure Category   0   100   200   300   400   Nu m   be r o   f F ai   lu re   s   424   372 355   447   403   376   209   176 169   Distribution of Failures by Main Category - Intervention Comparison Original Prompt Intervention Topology Intervention   Failure Mode Distribution Comparison: Intervention Comparison (AG2)   Figure 11: Effect of prompt and topology interventions on ChatDev as captured by MAST using the automated LLM-as-a-Judge   I Analysis on Multi-Agent Systems with Open-Source Models   In this section, we also provide the analysis of failure modes on MetaGPT and ChatDev frame- works where the underlying LLMs are open-source models. In particular, we chose to use Qwen2.5-Coder-32B-Instruct [83] and CodeLlama-7b-Instruct-hf [84] models for these two frameworks. The analysis of failure modes is shown in Table 6. This new analysis reveals two key findings:   • There is a significant performance difference between the two open-source models.",
+        "score": 0.5858266348410153,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 28
+      },
+      {
+        "text": "Why Do Multi-Agent LLM Systems Fail?   Mert Cemri1∗ Melissa Z. Pan1∗ Shuyi Yang2∗ Lakshya A Agrawal1 Bhavya Chopra1 Rishabh Tiwari1 Kurt Keutzer1 Aditya Parameswaran1 Dan Klein1   Kannan Ramchandran1 Matei Zaharia1 Joseph E. Gonzalez1 Ion Stoica1   1UC Berkeley 2Intesa Sanpaolo *Equal Contribution   Abstract   Despite enthusiasm for Multi-Agent LLM Systems (MAS), their performance gains on popular benchmarks are often minimal. This gap highlights a critical need for a principled understanding of why MAS fail. Addressing this question requires systematic identification and analysis of failure patterns. We introduce MAST-Data, a comprehensive dataset of 1600+ annotated traces collected across 7 popular MAS frameworks. MAST-Data is the first multi-agent system dataset to outline the failure dynamics in MAS for guiding the development of better future systems. To enable systematic classification of failures for MAST-Data, we build the first Multi-Agent System Failure Taxonomy (MAST). We develop MAST through rigorous analysis of 150 traces, guided closely by expert human annotators and validated by high inter-annotator agreement (κ = 0.88).",
+        "score": 0.5836511188166461,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+    ]
+  }
+}

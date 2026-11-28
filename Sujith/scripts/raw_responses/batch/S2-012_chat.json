@@ -1,0 +1,66 @@
+{
+  "question_id": "S2-012",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.506,
+  "response": {
+    "id": "chatcmpl-934bf527-eb4c-4d5c-8523-74a35a74bad3",
+    "object": "chat.completion",
+    "created": 1795696947,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Data Interpreter combines task planning with executable tools for data science by utilizing LLMs to perform task planning and then breaking down each task into multiple actions using contextual memory, thus forming an action graph. This action graph can be executed and verified independently. The task planning is done by the task graph generator, which initializes the task graph based on the project requirements. Each task is then translated into executable code by the action graph generator, which takes into account the outcomes of prior tasks to ensure contextual consistency. The graph executor then efficiently executes the action graph using reflection and integrated tools, providing real-time feedback and allowing for dynamic adjustments in response to changing environments. This combination of task planning and executable tools enables Data Interpreter to manage complex, interdependent steps of data science in a dynamic and flexible manner."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1576,
+      "completion_tokens": 163,
+      "total_tokens": 1739
+    },
+    "contexts": [
+      {
+        "text": "The upper section illustrates how Data Interpreter organizes a data science workflow hierarchically by decomposing project requirements into a task graph, which is then broken down into executable actions. The lower section highlights core modules of Data Interpreter: the task graph generator, action graph generator, and graph executor, which manage task execution and provide real-time feedback. The graph executor efficiently executes the action graph using reflection and integrated tools.   Leveraging the reasoning ability of LLMs for general task decomposition, our method decomposes the solving process of P into a series of sub-processes p1,p2,p3, . . . that can be directly solved and verified. The primary challenge lies in determining the relationships r = ⟨pi,pj⟩ ∈ R between these sub-processes. Our framework represents all subprocesses as nodes within P, ultimately forming a graph G that embodies the entire function P:   ŷ = G ({pi(x)}ni=1,R) , (1)   4where G represents a Directed Acyclic Graph (DAG) composed of the sub-functions p1,p2,p3, . . . interconnected through the relationships R. This graph illustrates how these sub-functions are combined to generate the final output ŷ.",
+        "score": 0.6775728221879485,
+        "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+        "page": 4
+      },
+      {
+        "text": "To address these challenges, we present Data Interpreter, an LLM agent that reframes the data science workflows as a Hierarchical Graph Modeling problem, where interconnected tasks are represented as nodes, and their dependencies as edges within the graph. This structured representation enables dynamic and flexible task management, allowing the system to adjust to evolving data and task requirements in real-time, and thus efficiently manages the complex, interdependent steps of data science. Another core of Data Interpreter is Programmable Node Generation, a key innovation that automates the real-time generation, refinement, and verification of nodes in the graph. This ensures that each subproblem is accurately defined and executed, improving the robustness and precision of the workflow. Leveraging the coding capabilities of LLMs, the system dynamically synthesizes and optimizes the graph structure, making it highly adaptable to the demands of complex, evolving data science tasks.   Our experiments demonstrate that Data Interpreter significantly outperforms existing methods across several benchmarks, achieving a 25% performance boost on the public dataset InfiAgent-DABench, and a 26% improvement on the MATH dataset. Compared to other open-source frameworks, Data Interpreter consistently shows notable advancements in machine learning and open-ended tasks, as illustrated in Figure 1.",
+        "score": 0.6702876462627161,
+        "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+        "page": 2
+      },
+      {
+        "text": "Importantly, within G∗, if a subpro- cess pi proves challenging to solve, it can be further decomposed into smaller, more manageable subprocesses. Next, we will illustrate the core concepts in our hierarchical graph modeling with an example.   Task Graph. Data Interpreter utilizes LLMs to perform task planning, providing only the project requirement as the goal without relying on pre-defined steps or tasks. As shown in Figure 2, an example workflow decomposed by Data Interpreter for a machine operational status prediction prob- lem, might include tasks like:data exploration, correlation analysis, outliers detection, feature engineering, model training, model evaluation, and visualization. Each task node is defined within the metadata and includes attributes such as task description, task type, status, execution feedback, and dependencies, collectively form the task-level graph G, enabling structured task management and execution. Consequently, during the solving process, the dynamic contextual data are automatically constructed and acquired through the inter-dependencies among tasks, avoiding the need to retrieve the entire context at once while maintaining the relevance of the input context, offering flexibility and scalability for broader data science applications.   Action Graph. Data Interpreter breaks down each task into multiple actions using contextual memory, thus forming an action graph. Action graphs can be executed and verified independently, and the synthesis of each action node will be detailed in Section 3.3.",
+        "score": 0.63458228856998,
+        "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+        "page": 5
+      },
+      {
+        "text": "shown effectiveness across many applications. However, their use in data science scenarios requiring solving long- term interconnected tasks, dynamic data adjustments and domain expertise remains challenging. Previous approaches primarily focus on individual tasks, making it difficult to assess the complete data science workflow. Moreover, they struggle to handle real-time changes in intermediate data and fail to adapt dynamically to evolving task dependencies inherent to data science problems. In this paper, we present Data Interpreter, an LLM-based agent designed to automatically solve various data science problems end-to-end. Our Data Interpreter incorporates two key modules: 1) Hierarchical Graph Modeling, which breaks down complex problems into manageable subproblems, enabling dynamic node generation and graph optimization; and 2) Programmable Node Generation, a technique that refines and verifies each subproblem to iteratively improve code generation results and robustness. Extensive experiments consistently demonstrate the superiority of Data Interpreter. On InfiAgent-DABench, it achieves a 25% performance boost, raising accuracy from 75.9% to 94.9%. For machine learning and open- ended tasks, it improves performance from 88% to 95%, and from 60% to 97%, respectively. Moreover, on the MATH dataset, Data Interpreter achieves remarkable performance with a 26% improvement compared to state-of-the-art baselines.",
+        "score": 0.6324595536635418,
+        "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+        "page": 1
+      },
+      {
+        "text": "A key advantage of our approach is its ability to dynami- cally adjust the task graph in response to changing environments, unlike prior methods (Wei et al., 2022; Besta et al., 2023; Yao et al., 2022) and frameworks such as OpenInterpreter (Lucas, 2023) and AutoGen (Wu et al., 2023b), which generate static plans for one-time execution. Our method introduces iterative graph optimization, allowing it to adapt to a dynamic environment through continuous updates.   As shown in Figure 2, Data Interpreter uses a task graph generator to initialize the task graph as discussed in Section 3.1. Each task is then translated into executable code by the action graph generator, which takes into account the outcomes of prior tasks to ensure contextual consistency. The generation process is detailed in Algorithm 1.   5To ensure runtime verification and provide real-time feedback during execution, Data Interpreter incorporates a stateful graph executor that manages both execution and debugging using reflection mechanisms (Shinn et al., 2024). Specifically, if the execution encounters exceptions or fails a verification check, the action graph generator dynamically reflects on the execution results, and then regenerates the code to resolve the issue or optimize the output, providing data-driven feedback. This process is collectively conducted by action graph generator and graph executor.",
+        "score": 0.6319983298612861,
+        "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+        "page": 5
+      }
+    ],
+    "sources": [
+      "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "124 - Data Interpreter An LLM Agent For Data Science.pdf"
+    ]
+  }
+}

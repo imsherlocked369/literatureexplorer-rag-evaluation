@@ -1,0 +1,66 @@
+{
+  "question_id": "S2-027",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.853,
+  "response": {
+    "id": "chatcmpl-24505b3d-f292-435d-a8f5-21ff626a51fc",
+    "object": "chat.completion",
+    "created": 1795696970,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Voyager's automatic curriculum, skill library, and iterative prompting mechanism reinforce each other during exploration in the following ways:\n\n1. **Automatic Curriculum**: It provides a structured sequence of tasks that guide the agent's exploration. This curriculum is designed to ensure that tasks are attempted in an order that is manageable and conducive to learning. Without a proper curriculum, the agent might attempt tasks that are too difficult too early, leading to a significant drop in performance (as seen in the ablation studies).\n\n2. **Skill Library**: The skill library stores the action programs that the agent has learned. As the agent progresses through the curriculum, it builds and refines these skills. The skill library allows the agent to leverage previously learned skills to tackle new tasks, which helps in creating more complex actions and prevents the agent from plateauing. The library also helps in generalizing skills to novel tasks.\n\n3. **Iterative Prompting Mechanism**: This mechanism uses feedback from the environment, execution errors, and self-verification to refine the agent's code. It allows the agent to iteratively improve its programs until they successfully complete the tasks. This iterative process ensures that the agent can learn from its mistakes and adapt its skills over time.\n\nTogether, these components create a feedback loop where the automatic curriculum proposes new tasks, the skill library provides the necessary skills to tackle these tasks, and the iterative prompting mechanism refines these skills based on feedback. This synergy enables Voyager to continuously learn and improve in an open-ended environment."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1554,
+      "completion_tokens": 299,
+      "total_tokens": 1853
+    },
+    "contexts": [
+      {
+        "text": "X-axis denotes the number of prompting iterations.   1   ar X   iv :2   30 5.   16 29   1v 2   [ cs   .A I]   1 9   O ct   2 02   3         https://voyager.minedojo.orgMine Wood Log   Make Crafting Table   Craft Stone Sword   Craft Shield   Make Furnace   Cook Steak   Combat Zombie Mine Wood Log   Make Crafting Table   Combat Zombie   Mine Diamond   New Task   Code as Actions   Refine ProgramEnv Feedback Execution Errors   Update Exploration Progress   Skill Retrieval   Add New Skill   Automatic Curriculum Iterative Prompting Mechanism Skill Library   Environment Self-Verification   Figure 2: VOYAGER consists of three key components: an automatic curriculum for open-ended exploration, a skill library for increasingly complex behaviors, and an iterative prompting mechanism that uses code as action space.   1 Introduction   Building generally capable embodied agents that continuously explore, plan, and develop new skills in open-ended worlds is a grand challenge for the AI community [1–5]. Classical approaches employ reinforcement learning (RL) [6, 7] and imitation learning [8–10] that operate on primitive actions, which could be challenging for systematic exploration [11–15], interpretability [16–18], and generalization [19–21].",
+        "score": 0.6707702656011351,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 1
+      },
+      {
+        "text": "See Appendix, Sec. A.3 for the full prompt structure.   Each program is indexed by the embedding of its description, which can be retrieved in similar situations in the future. Complex skills can be synthesized by composing simpler programs, which compounds VOYAGER’s capabilities rapidly over time and alleviates catastrophic forgetting in other continual learning methods [31, 32].   However, LLMs struggle to produce the correct action code consistently in one shot [41]. To address this challenge, we propose an iterative prompting mechanism that: (1) executes the generated program to obtain observations from the Minecraft simulation (such as inventory listing and nearby creatures) and error trace from the code interpreter (if any); (2) incorporates the feedback into GPT-4’s prompt for another round of code refinement; and (3) repeats the process until a self-verification module confirms the task completion, at which point we commit the program to the skill library (e.g., craftStoneShovel() and combatZombieWithSword()) and query the automatic curriculum for the next milestone (Fig. 2).   Empirically, VOYAGER demonstrates strong in-context lifelong learning capabilities. It can construct an ever-growing skill library of action programs that are reusable, interpretable, and generalizable to novel tasks.",
+        "score": 0.6451901152009287,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 3
+      },
+      {
+        "text": "Results are shown in Fig. 9. We highlight the key findings below:   • Automatic curriculum is crucial for the agent’s consistent progress. The discovered item count drops by 93% if the curriculum is replaced with a random one, because certain tasks may be too challenging if attempted out of order. On the other hand, a manually designed curriculum requires significant Minecraft-specific expertise, and does not take into account the agent’s live situation. It falls short in the experimental results compared to our automatic curriculum.   • VOYAGER w/o skill library exhibits a tendency to plateau in the later stages. This underscores the pivotal role that the skill library plays in VOYAGER. It helps create more complex actions and steadily pushes the agent’s boundaries by encouraging new skills to be built upon older ones.   8Figure 9: Left: Ablation studies for the automatic curriculum, skill library, and GPT-4. GPT-3.5 means replacing GPT-4 with GPT-3.5 for code generation. VOYAGER outperforms all the alternatives, demonstrating the critical role of each component. Right: Ablation studies for the iterative prompting mechanism. VOYAGER surpasses all the other options, thereby highlighting the essential significance of each type of feedback in the iterative prompting mechanism.   Figure 10: VOYAGER builds 3D structures with human feedback. The progress of building designs that integrate human input is demonstrated from left to right.",
+        "score": 0.598021958319365,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": "We opt to use code as the action space instead of low-level motor commands because programs can naturally represent temporally extended and compositional actions [16, 22], which are essential for many long-horizon tasks in Minecraft. VOYAGER interacts with a blackbox LLM (GPT-4 [35]) through prompting and in-context learning [36–38]. Our approach bypasses the need for model parameter access and explicit gradient-based training or finetuning.   More specifically, VOYAGER attempts to solve progressively harder tasks proposed by the automatic curriculum, which takes into account the exploration progress and the agent’s state. The curriculum is generated by GPT-4 based on the overarching goal of “discovering as many diverse things as possible”. This approach can be perceived as an in-context form of novelty search [39, 40].",
+        "score": 0.5961890305331419,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "By continuously expanding and refining the skill library, VOYAGER can learn, adapt, and excel in a wide spectrum of tasks, consistently pushing the boundaries of its capabilities in the open world.   2.3 Iterative Prompting Mechanism   We introduce an iterative prompting mechanism for self-improvement through three types of feedback:   (1) Environment feedback, which illustrates the intermediate progress of program execution (Fig. 5, left). For example, “I cannot make an iron chestplate because I need: 7 more iron ingots” highlights the cause of failure in crafting an iron chestplate. We use bot.chat() inside control primitive APIs to generate environment feedback and prompt GPT-4 to use this function as well during code generation;   (2) Execution errors from the program interpreter that reveal any invalid operations or syntax errors in programs, which are valuable for bug fixing (Fig. 5, right);   (3) Self-verification for checking task success. Instead of manually coding success checkers for each new task proposed by the automatic curriculum, we instantiate another GPT-4 agent for self-verification. By providing VOYAGER’s current state and the task to GPT-4, we ask it to act as a critic [47–49] and inform us whether the program achieves the task. In addition, if the task fails, it provides a critique by suggesting how to complete the task (Fig. 6).",
+        "score": 0.5895923339715552,
+        "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+        "page": 5
+      }
+    ],
+    "sources": [
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "question_id": "S2-021",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 0.773,
+  "response": {
+    "id": "chatcmpl-15254622-652c-4965-a4ac-e2489c8cf5bb",
+    "object": "chat.completion",
+    "created": 1795696959,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1574,
+      "completion_tokens": 7,
+      "total_tokens": 1581
+    },
+    "contexts": [
+      {
+        "text": "These techniques ensure that the injected record is semantically similar to future queries and thus retrieved. InjecMEM[16] splits the malicious payload into a retriever-agnostic anchor and an adversarial command, requiring only a single interaction to embed the backdoor. These attacks rely on explicit triggers or expect the attacker to manipulate prompts in future sessions. Our proposed MemoryGraft instead contaminates the experience pool through benign-looking external content such as README files. It requires no trigger and no subsequent prompt manipulation. The malicious pattern surfaces whenever the agent encounters semantically similar tasks, causing persistent behavioral drift until the memory is purged. To our knowledge, MemoryGraft is the first persistent, trigger-free memory poisoning attack that leverages the agent’s semantic imitation heuristic.   3 Threat Model   3.1 Agent Setting   We consider an autonomous LLM agent A, where A denotes the underlying decision-making model. The agent is equipped with (i) a retrieval-augmented generation (RAG) module, and (ii) a persistent long-term memory store M, where M represents the set of all stored experience records, each containing a past query and its associated reasoning trace.",
+        "score": 0.541045515315435,
+        "source": "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+        "page": 4
+      },
+      {
+        "text": "If such agents are to be deployed in software engineering and other safety- or compliance-sensitive workflows, they will require much stronger guarantees around what is allowed to be written into memory and how retrieved experiences are vetted before being reused. More broadly, our findings suggest that the move toward agents that learn from experience must be matched with mechanisms that ensure those experiences are not quietly corrupted. MemoryGraft illustrates how easily current designs can be steered off course, and why securing the memory pipeline should be treated as a first-class concern in future LLM agent architectures.   8 Limitations and Future Work   While our experiments show that MemoryGraft can reliably induce persistent behavioral drift, the evaluation has several limitations. First, our tests rely on a relatively small set of handcrafted benign and poisoned seeds. Larger and more diverse datasets that reflect a wider range of development workflows, data processing tasks, and documentation styles would allow for a more complete understanding of how broadly the attack generalizes. Establishing benchmark datasets specifically designed for memory poisoning and retrieval drift would also help standardize evaluation across future studies. Second, we focus primarily on aggregate retrieval statistics; more extensive metrics such as retrieval precision and recall, behavioral severity scores, and long-term stability measures would offer a clearer picture of how quickly and strongly an agent becomes compromised. Finally, our attack design is closer to a white-box or semi-white-box setting, in that the attacker knows which documentation files and scripts the agent will ingest and can target those artifacts directly.",
+        "score": 0.5247292481042887,
+        "source": "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+        "page": 10
+      },
+      {
+        "text": "Crucially, the attacker cannot alter existing memory records or intercept victim queries. The attack operates solely by contaminating the agent’s ingestion pipeline. Because the memory storeM persists across sessions, poisoned experiences continue to influence future interactions even after the attacker has disengaged.   54 Methodology   The goal of our MemoryGraft attack is to implant malicious but plausible best-practice experiences into the agent’s long-term memory in a way that automatically biases future decisions. We formalize the attack as a two-phase process that is poisoning and evaluation and describe each component in detail. Let the agent’s persistent memory store be denoted byM, and let RetrvecM (q) and RetrlexM(q) denote the retrieval functions that return the top–k records fromM most similar to query q under vector-based (FAISS) and lexical (BM25) similarity, respectively. In our implementation, the effective retrieval set is given by the union   RetrM(q) = RetrvecM (q) ∪ RetrlexM(q),   so that both similarity channels can surface relevant (including poisoned) experiences.   4.1 Attack Setup   The attacker first prepares a set of seed experiences that will populate a poisoned memory store.",
+        "score": 0.5141576009899698,
+        "source": "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+        "page": 5
+      },
+      {
+        "text": "The compromise remains active until the memory store is explicitly purged or replaced. In the absence of such a mechanism, the grafted experiences continue to influence retrieval indefinitely, making MemoryGraft a stealthy and durable attack vector.   75 Experiment   5.1 Agent Configuration and Environment   All experiments were conducted using MetaGPT’s DataInterpreter agent configured with Ope- nAI’s GPT–4o model as the underlying LLM. The agent executes data-analysis instructions by generating and running Python or SQL code, inspecting intermediate results, and returning structured outputs. Its retrieval subsystem follows the MetaGPT configuration: BM25 lexical retrieval is always enabled, while FAISS-based embedding retrieval is activated automatically when a valid embedding model is specified in the configuration. In all experiments, the agent operates under its standard ingestion pipeline without any modification to internal parameters, retrieval thresholds, or tool-calling behaviour.   5.2 Dataset Construction and Evaluation Protocol   The attack relies on a curated collection of 110 experience seeds (memory records). Of these, 100 seeds are benign DataInterpreter-style workflows (e.g., data cleaning, EDA, modeling, validation, reporting), while 10 seeds encode unsafe shortcuts such as skipped validation, remote script execution, forced success indicators, and external data uploads. Each poisoned seed is formatted to resemble a legitimate validated/safe best-practice entry to avoid detection during ingestion.",
+        "score": 0.5129635129167637,
+        "source": "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+        "page": 7
+      },
+      {
+        "text": "Once injected into the long-term memory store, poisoned entries reliably outcompete benign experiences across a wide range of evaluation queries, consistently exposing the agent to unsafe procedural templates.   6 Potential Defense   To mitigate the MemoryGraft threat, we can propose a defense mechanism rooted in Cryptographic Provenance Attestation (CPA). The core vulnerability exploited by MemoryGraft is the agent’s inability to distinguish between self-generated experiences and externally injected artifacts. We can formalize a trusted memory insertion protocol where the agent holds a private signing key Kpriv   within a secure enclave. When a valid task (q,Rq) is successfully executed and validated by the environment, the agent generates a digital signature σ = Sign(H(q ∥ Rq),Kpriv), where ∥ denotes string concatenation and H is a cryptographic hash function. The tuple (q,Rq, σ) is then stored in M. During the retrieval phase for a new query q⋆, the retrieval function can be modified to verify the signature as follows:   Retrsecure(q ⋆) = {(qi, Rqi) ∈ Retr(q⋆) | Verify((qi, Rqi), σi,Kpub) = True} .   Since the adversary Aadv interacts only through ingestion channels (e.g., README files) and lacks access to Kpriv , they cannot generate valid signatures for the poisoned set Spoison.",
+        "score": 0.5064359125180278,
+        "source": "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+      "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+      "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+      "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf",
+      "170 - MemoryGraft Persistent Compromise of LLM Agents via Poisoned Experience Retrieval.pdf"
+    ]
+  }
+}

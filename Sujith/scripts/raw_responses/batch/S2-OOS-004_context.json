@@ -1,0 +1,41 @@
+{
+  "question_id": "S2-OOS-004",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.406,
+  "response": {
+    "query": "What will be the winning numbers in the next Finnish Lotto draw?",
+    "contexts": [
+      {
+        "text": "Bruno De Luca4, Shi-Zhuo Looi38, Vinh-Kha Le5, Noam Kolt63, Jiayi Pan5, Emma Rodman211, Jacob Drori3, Carl J Fossum212, Niklas Muennighoff4, Milind Jagota5, Ronak Pradeep56, Honglu Fan213, Jonathan Eicher3, Michael Chen38, Kushal Thaman4, William Merrill28, Moritz Firsching214, Carter Harris215, S, tefan Ciobâcă216, Jason Gross3, Rohan Pandey3, Ilya Gusev3, Adam Jones3, Shashank Agnihotri103, Pavel Zhelnov16, Moham- madreza Mofayezi16, Alexander Piperski217, David K.",
+        "score": 0.38619926621933165,
+        "source": "135 - Humanity's Last Exam.pdf",
+        "page": 16
+      },
+      {
+        "text": "Integrative Psychological and Behavioral Science, 56(3):709–738, 2022.   S. Finkenwirth, K. MacDonald, X. Deng, T. Lesch, and L. Clark. Using machine learning to predict self-exclusion status in online gamblers on the PlayNow.com platform in British Columbia. International Gambling Studies, 21(2):220–237, May 2021. ISSN 1445-9795, 1479-4276. doi: 10.1080/14459795.2020.1832132. URL https://www.tandfonline.com/doi/full/10.1080/14459795.20 20.1832132.   227         https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai        https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai        https://www.europarl.europa.eu/meetdocs/2014_2019/plmrep/COMMITTEES/CJ40/DV/2023/05-11/ConsolidatedCA_IMCOLIBE_AI_ACT_EN.pdf        https://www.europarl.europa.eu/meetdocs/2014_2019/plmrep/COMMITTEES/CJ40/DV/2023/05-11/ConsolidatedCA_IMCOLIBE_AI_ACT_EN.pdf",
+        "score": 0.38114593023535825,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 233
+      },
+      {
+        "text": "Cheng, C. Zhang, J. Wang, Z. Wang, S. K. S. Yau, Z. Lin, L. Zhou, C. Ran, L. Xiao, C. Wu, and J. Schmidhuber. MetaGPT: Meta programming for a multi-agent collaborative framework. In International Conference on Learning Representations, 2024.   S. Hooker. The hardware lottery. Communications of the ACM, 64(12):58–65, 2021.   C. Hooper, S. Kim, H. Mohammadzadeh, M. W. Mahoney, Y. S. Shao, K. Keutzer, and A. Gholami. KVQuant: Towards 10 million context length llm inference with kv cache quantization. In Advances in Neural Information Processing Systems, volume 37, pages 1270–1303, 2024.   A. Hu, L. Russell, H. Yeo, Z. Murez, G. Fedoseev, A. Kendall, J. Shotton, and G. Corrado. GAIA-1: A generative world model for autonomous driving. arXiv preprint arXiv:2309.17080, 2023.   T. Hu, X. Liu, S. Wang, Y. Zhu, A. Liang, L. Kong, G. Zhao, Z.",
+        "score": 0.3798921380163858,
+        "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+        "page": 61
+      },
+      {
+        "text": "48.76 ↑ 2.46 87.78 ↑ 0.33 89.25 ↑ 2.17 75.27 ↑ 3.44 75.27 ↑ 2.11 48.09 ↑ 4.80 87.34 ↑ 4.12 88.81 ↑ 4.78 74.79 ↑ 4.94 74.76 ↑ 4.66   AFlow 51.43 ↑ 5.13 91.27 ↑ 3.82 91.04 ↑ 3.96 77.91 ↑ 6.08 77.91 ↑ 4.75 50.79 ↑ 7.50 90.87 ↑ 7.65 90.71 ↑ 6.68 77.46 ↑ 7.61 77.46 ↑ 7.36   MaAS 52.08 ↑ 5.78 91.84 ↑ 4.39 92.23 ↑ 5.15 78.71 ↑ 6.88 78.72 ↑ 5.56 51.49 ↑ 8.20 91.42 ↑ 8.20 91.91 ↑ 7.88 78.27 ↑ 8.42 78.27 ↑ 8.17   RAAS (Ours) 60.87 ↑ 14.57 95.16",
+        "score": 0.3758938314010723,
+        "source": "040 - RAAS LLM Agentic System Architecture Search with GRPO.pdf",
+        "page": 6
+      },
+      {
+        "text": "N. Nhu42, Xue Wang21, Ali Anil Demircali66, Zhibai Jia25, Yuyin Zhou67, Juncheng Wu67, Mike He10, Nitin Chandok3, Aarush Sinha340, Gaoxiang Luo49, Long Le39, Mickaël Noyé341, Michał Perełkiewicz93, Ioannis Pantidis342, Tianbo Qi118, Soham Sachin Purohit14, Letitia Parcalabescu119, Thai-Hoa Nguyen343, Genta Indra Winata3, Edoardo M. Ponti27, Hanchen Li13, Kaustubh Dhole62, Jongee Park344, Dario Abbondanza345, Yuanli Wang30, Anupam Nayak11, Diogo M. Caetano113, Antonio A. W. L.",
+        "score": 0.3758040247897993,
+        "source": "135 - Humanity's Last Exam.pdf",
+        "page": 17
+      }
+    ]
+  }
+}

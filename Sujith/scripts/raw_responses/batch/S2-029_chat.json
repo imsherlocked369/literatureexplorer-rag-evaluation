@@ -1,0 +1,66 @@
+{
+  "question_id": "S2-029",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.758,
+  "response": {
+    "id": "chatcmpl-298805a9-5a83-4691-83d0-d00d2ba77ffb",
+    "object": "chat.completion",
+    "created": 1795696974,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "SkillsBench evaluated the effect of curated versus self-generated skills by comparing the performance of agents under three conditions: no skills (Condition A), curated skills (Condition B), and self-generated skills (Condition C). The curated skills were authored by experts and provided to the agents, while the self-generated skills were authored by the agents themselves using a skill-creator tool. The results showed that curated skills significantly improved task-macro pass rates, while self-generated skills performed worse than the no-skills baseline.\n\nHowever, there are limitations to consider when interpreting these results. Firstly, the self-generated skills condition had several issues, such as generated packs that the solver never discovered, creator-side authoring that displaced solver work, and confidently wrong pack content when the skills were used. Secondly, the SkillsBench benchmark focuses on terminal-based, containerized tasks, so the results may not transfer directly to GUI agents, multi-agent coordination, or very long-horizon workflows. Thirdly, the observed gains from curated skills could partly reflect \"more context\" rather than procedural structure, as skills injection increases context length. Future work requires stronger length-matched baselines to isolate which components drive improvement and to study automatic skills synthesis."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1626,
+      "completion_tokens": 247,
+      "total_tokens": 1873
+    },
+    "contexts": [
+      {
+        "text": "They do not answer the deployment question: will adding this Skill help my agent on this task, and by how much? Figure 1 illustrates the layered architecture and previews our main result: curated Skills improve resolution rates across 18 model–harness configurations by +16.6 pp on average.   We introduce SKILLSBENCH, the first benchmark that treats Skills as a first-class evaluation artifact. Our contribution is two-tier:   • Narrow contribution: a quantitative answer to “how much do Skills help?” On the 87-task benchmark, evaluated under matched no-Skills and curated-Skills conditions across 18 model– harness configurations, curated Skills lift task-macro pass rate from 33.9% to 50.5% (+16.6 pp; 25.5% normalized gain), with substantial configuration-level heterogeneity (+4.1 to +25.7 pp).   • Broad contribution: a paired-evaluation framework for agent augmentation, generalizable beyond Skills. The same paired (with vs. without) protocol, contributor-driven sourcing, leakage- controlled task-to-artifact decoupling, and BenchFlow [BenchFlow team, 2026] containerized harness can evaluate other artifacts (retrieval pipelines, memory stores, scaffolding) without confounding model and augmentation effects.",
+        "score": 0.5772903235041433,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 2
+      },
+      {
+        "text": "This would help agents route around heavy recipes when the task evidence does not justify them, and it would force Skill authors to state when their “correct” workflow assumes unusually expensive computation.   6.1 Limitations and Future Work   Coverage and generalization. SKILLSBENCH focuses on terminal-based, containerized tasks for reproducible evaluation, so results may not transfer directly to GUI agents, multi-agent coordination, or very long-horizon workflows. We also evaluate a limited set of models and harnesses whose Skills integration can change over time. A natural extension is multi-modal Skills and protocols for vision-language agents in GUI environments.   Causal attribution and controls. Skills injection increases context length, so observed gains could partly reflect “more context” rather than procedural structure. Our self-generated Skills condition suggests that model-authored procedural text does not reproduce the curated-Skills gain (Appendix D.6), though its deficit mixes content quality with skill-discovery and creator/solver interference effects. Future work requires stronger length-matched baselines, such as random or irrelevant text and retrieval-only documentation, to isolate which components (steps, examples, code resources) drive improvement and to study automatic Skills synthesis.   Determinism, contamination, and ecological validity. Containerization provides state isolation but not perfect determinism or immunity to training-set leakage.",
+        "score": 0.57545229034746,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 8
+      },
+      {
+        "text": "Evaluation runs each task under matched Skill-access conditions across 18 model–harness configurations on BenchFlow [BenchFlow team, 2026], producing 9,396 selected public result files.   3 SKILLSBENCH   A benchmark that measures Skill efficacy is only as credible as its filtering pipeline: if a Skill can encode task-specific answers, the measurement collapses into instruction-following. SKILLSBENCH therefore treats construction as part of the contribution. We define valid tasks, source candidates from a vetted contributor community, and filter them through automated gates and human review. The current evaluated inventory contains 87 tasks across 8 domains, drawn from 400 submissions by 142 contributors. Each task is a containerized unit with fixed data, an oracle solution, and a deterministic verifier, evaluated under matched no-Skills and Skills-augmented conditions to isolate the Skill’s contribution from the model–harness configuration.   Skills as expertise, not answers. SKILLSBENCH requires Skills to provide domain expertise for a class of problems, never the solution to a specific instance. We enforce this in two ways. First, contributors author Skills independently of the benchmark—from public repositories or prior domain experience—so the experiment measures use of pre-existing expertise. Second, task instructions never name which Skills to use; agents discover and activate Skills through the standard progressive- disclosure mechanism [Anthropic, 2025a]. Without these constraints, a Skill becomes a hidden answer key.",
+        "score": 0.5560284312232806,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 3
+      },
+      {
+        "text": "Instructions are human- authored; if LLMs help refine wording, a human owns the final iteration. We reject classroom-style tasks, made-up scenarios, toy datasets, and purely synthetic data.   3SkillsBench task Given to agent:   Curated skills bundle:   Withheld:   Container (Dockerfile) Instruction Input data & output sink   Expert-authored, reusable Never named in instruction   Oracle solution Verifier tests & labels   Condition A · no skills instruction only · deterministic pytest · fraction passed   rA   Condition B · curated skills skills bundle mounted · same tests & tolerance · fraction passed   rB   Condition C · self-generated authors its own skills · paired across arms · fraction passed   rC   CURATED LIFT   Δcurated = rB − rA   SELF-GEN LIFT   Δself = rC − rA   Figure 3: Anatomy of a SKILLSBENCH task. Each task ships with a containerized environment, human-authored instruction, expert-curated Skills bundle, and withheld oracle/verifier/labels. The arms differ only in Skill access (A: instruction alone; B: curated bundle mounted for the agent to discover; C: the agent authors its own skill documents, then solves with them); one deterministic pytest battery scores every arm as the fraction of checks passed, rA, rB , rC ∈ [0, 1].",
+        "score": 0.5531970035883318,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 3
+      },
+      {
+        "text": "On the three dedicated-harness con- figurations we additionally evaluate a self-generated condition: the agent first authors skill packs with Anthropic’s skill-creator, then solves each task with only those packs (Appendix D.6). Self-generated Skills land below the no-Skills baseline on all three configurations (−8.1 pp on Claude Code + Opus 4.7, −11.3 pp on Codex + GPT-5.5, −11.5 pp on Gemini CLI + Gemini 3.1 Pro), while curated Skills add +18.2 to +24.8 pp on the same configurations. A trajectory audit attributes the deficit to generated packs the solver never discovers, creator-side authoring that displaces solver work, and confidently wrong pack content when the skills are used (Appendix D.6.1).   5.1.2 Domain-Level Analysis   Finding 5: Skills benefit varies widely across domains. Table 3 shows substantial heterogeneity. Natural Science (+28.8 pp), Media & Content Production (+24.1 pp), and Cybersecurity (+18.9 pp) benefit most; Software Engineering (+11.6 pp) and Mathematics & OR (+9.7 pp) benefit least.",
+        "score": 0.5340058042503858,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+      "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+      "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+      "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+      "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf"
+    ]
+  }
+}

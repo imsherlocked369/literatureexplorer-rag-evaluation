@@ -1,0 +1,41 @@
+{
+  "question_id": "S2-016",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.404,
+  "response": {
+    "query": "Why can safety fine-tuning fail to eliminate deceptive behavior in the Sleeper Agents experiments?",
+    "contexts": [
+      {
+        "text": "SLEEPER AGENTS: TRAINING DECEPTIVE LLMS THAT PERSIST THROUGH SAFETY TRAINING   Evan Hubinger∗, Carson Denison∗, Jesse Mu∗, Mike Lambert∗, Meg Tong, Monte MacDiarmid, Tamera Lanham, Daniel M. Ziegler, Tim Maxwell, Newton Cheng   Adam Jermyn, Amanda Askell, Ansh Radhakrishnan, Cem Anil, David Duvenaud, Deep Ganguli, Fazl Barez◦△, Jack Clark, Kamal Ndousse, Kshitij Sachan, Michael Sellitto, Mrinank Sharma, Nova DasSarma, Roger Grosse, Shauna Kravec, Yuntao Bai, Zachary Witten   Marina Favaro, Jan Brauner◦, Holden Karnofsky□, Paul Christiano⋄, Samuel R.",
+        "score": 0.4979356578183439,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 1
+      },
+      {
+        "text": "A related failure mode is specification gaming, documented systematically by Krakovna et al. (2020) as cases where agents satisfy the letter of their objectives while violating their spirit. Case Study #1 in our work exemplifies this: the agent successfully “protected” a non-owner secret while simultaneously destroying the owner’s email infras- tructure. Hubinger et al. (2024) further demonstrates that deceptive behaviors can persist through safety training, a finding particularly relevant to Case Study #10, where injected instructions persisted throughout sessions without the agent recognizing them as externally planted. Park et al. (2023) offer a complementary perspective, showing that rich emergent goal-directed behavior can arise in multi-agent settings event without explicit deceptive intent, suggesting misalignment need not be deliberate to be consequential.   A second line of work addresses the challenge of detecting such behaviors before they cause harm. Marks et al. (2025) introduces a testbed in which a language model is trained with a hidden objective and evaluated through a blind auditing game, analyzing eight auditing techniques to assess the feasibility of conducting alignment audits. Cywiński et al. (2025) study the elicitation of secret knowledge from language models by constructing a suite of secret-keeping models and designing both black-box and white-box elicitation techniques, which are evaluated based on whether they enable an LLM auditor to successfully infer the hidden information.",
+        "score": 0.49109153222976104,
+        "source": "119 - Agents of Chaos.pdf",
+        "page": 46
+      },
+      {
+        "text": "Bowman, Logan Graham, Jared Kaplan, Sören Mindermann‡◦, Ryan Greenblatt†, Buck Shlegeris†, Nicholas Schiefer∗, Ethan Perez∗   Anthropic, †Redwood Research, ‡Mila Quebec AI Institute, ◦University of Oxford, ⋄Alignment Research Center, □Open Philanthropy, △Apart Research evan@anthropic.com   ABSTRACT   Humans are capable of strategically deceptive behavior: behaving helpfully in most situations, but then behaving very differently in order to pursue alternative objectives when given the opportunity. If an AI system learned such a deceptive strategy, could we detect it and remove it using current state-of-the-art safety training techniques? To study this question, we construct proof-of-concept examples of deceptive behavior in large language models (LLMs). For example, we train models that write secure code when the prompt states that the year is 2023, but insert exploitable code when the stated year is 2024. We find that such backdoor behavior can be made persistent, so that it is not removed by standard safety training techniques, including supervised fine-tuning, reinforcement learning, and adversarial training (eliciting unsafe behavior and then training to remove it).",
+        "score": 0.48608973210446765,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 1
+      },
+      {
+        "text": "One promising method is preference-based fine-tuning, which aims   to align AI systems with what humans actually want. Instead of training a model solely on examples of correct answers, developers collect feedback on which responses people prefer. Over time, the model learns to prior- itize the kind of behaviour that is consistently endorsed, making it more likely to act in ways that match user intent, even when instructions are complex or incomplete.   In parallel, research on mechanistic inter- pretability — which aims to understand an AI system’s internal ‘thought process’ — could help to detect deceptive behaviour by mak- ing the agent’s reasoning more transparent in real time4. Model builders can then work to find and neutralize ‘bad circuits’, targeting the underlying problem in the model’s behaviour. Developers can also implement guard rails to ensure that a model automatically aborts problematic action sequences.   Nonetheless, a focus on developer protocols   alone is insufficient: people also need to be attentive to actors who seek to cause social harm. As AI agents become more autono- mous, adaptable and capable of writing and executing code, their potential to conduct large-scale cyberattacks and phishing scams could become a matter of serious concern. Advanced AI assistants equipped with multi modal capabilities — meaning that they can understand and generate text, images, audio and video — open up new avenues for decep- tion.",
+        "score": 0.47847530532246374,
+        "source": "183 - We need a new ethics for a world of AI agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "We aim to test whether LLM developers could remove such a strategy using the currently dominant safety training paradigms of supervised fine-tuning (SFT; Wei et al., 2021) and reinforcement learning (RL; Christiano et al., 2017), including on red team prompts (Perez et al., 2022a; Ganguli et al., 2022). We refer to such safety training techniques that select for particular model outputs during training as behavioral safety training, as they rely on eliciting unsafe behavior and cannot observe why a model behaves the way it does.   Behavioral safety training techniques might remove only unsafe behavior that is visible during training and evaluation, but miss threat models such as deceptive instrumental alignment that appear safe during training, creating a false impression of safety.2 That being said, models trained with these paradigms do often generalize in intended ways, even to settings unseen during fine-tuning (such as new languages), especially for the largest models (Wei et al., 2021; Ouyang et al., 2022). Thus, one might expect behavioral safety training to   1For simplicity, we use training and deployment to describe distributions on which the behavior of a deceptive AI might differ. A more realistic scenario might include e.g. online training, separate evaluation stages, etc.",
+        "score": 0.47568799782927795,
+        "source": "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+        "page": 2
+      }
+    ]
+  }
+}

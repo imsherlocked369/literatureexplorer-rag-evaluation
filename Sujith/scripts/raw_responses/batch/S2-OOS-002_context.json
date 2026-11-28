@@ -1,0 +1,41 @@
+{
+  "question_id": "S2-OOS-002",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.377,
+  "response": {
+    "query": "What university library books do I currently have borrowed, and when are they due?",
+    "contexts": [
+      {
+        "text": ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35   F.1 Library Accounting and Status Definitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35   F.2 Declarative Task Contract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35   F.3 Cohort Selection Contract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36",
+        "score": 0.3909478549339981,
+        "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+        "page": 20
+      },
+      {
+        "text": "Boyd, S. A. Friedler, S. Venkatasubramanian, and J. Vertesi. Fairness and abstraction in sociotechnical systems. In Proceedings of the Conference on Fairness, Accountability, and Transparency, FAT* ’19, page 59–68, New York, NY, USA, Jan. 2019. Association for Computing Machinery. ISBN 9781450361255. doi: 10.1145/3287560.3287598. URL https://dl.acm.org/doi/10.1145/32875 60.3287598.   A. Sen. Development as freedom. Oxford Paperbacks, 2001. J. Sevilla, L. Heim, A. Ho, T. Besiroglu, M. Hobbhahn, and P. Villalobos. Compute Trends Across Three Eras of Machine Learning, Mar.   2022. URL http://arxiv.org/abs/2202.05924. arXiv:2202.05924 [cs]. W. Seymour, X. Zhan, M. Cote, and J. Such. A Systematic Review of Ethical Concerns with Voice Assistants.",
+        "score": 0.38960044697698376,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 261
+      },
+      {
+        "text": "D. Warren and L. D. Brandeis. The Right to Privacy. Harvard Law Review, 4(5):193, Dec. 1890. ISSN 0017811X. doi: 10.2307/1321160. URL https://www.jstor.org/stable/1321160?origin=crossref.   T. Warren. Microsoft has been secretly testing its Bing “Sydney” chatbot for years, Feb. 2023. URL https://www.theverge.com/202 3/2/23/23609942/microsoft-bing-sydney-chatbot-history-ai.   M. Warschauer. Reconceptualizing the Digital Divide. First Monday, 7(7), July 2002. ISSN 13960466. doi: 10.5210/fm.v7i7.967. URL http://journals.uic.edu/ojs/index.php/fm/article/view/967.   M. Warschauer. Technology and social inclusion: rethinking the digital divide. MIT Press, Cambridge, Mass., 1. mit press paperback ed edition, 2004.",
+        "score": 0.38814627593515744,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 269
+      },
+      {
+        "text": "Princeton University Press, Princeton, Dec. 2010. ISBN 9781400825141. doi: 10.1515/9781400825141. URL https://www.degruyter.com/document/doi/10.1515/9781400825141/html.   J. Williams, A. Raux, D. Ramachandran, and A. Black. The Dialog State Tracking Challenge. In Proceedings of the SIGDIAL 2013 Conference, pages 404–413, Metz, France, Aug. 2013. Association for Computational Linguistics. URL https://aclanthology.org/W13-406 5.pdf.   T. Williamson. Vagueness. Routledge, New York, 1994. T. Williamson. Précis of Vagueness. Philosophy and Phenomenological Research, 57(4):921–928, 1997. ISSN 0031-8205. doi: 10.2307/29   53810. URL https://www.jstor.org/stable/2953810. S. Willison. Bing: “I will not harm you unless you harmme first”, Feb. 2023. URL https://simonwillison.net/2023/Feb/15/bing/. H. H. Wilmer, L. E. Sherman, and J. M. Chein.",
+        "score": 0.38761428317024804,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 271
+      },
+      {
+        "text": "Wilbik, B. Bouchon-Meunier, and R. R. Yager, editors, Information Processing and Management of Uncertainty in Knowledge-Based Systems, volume 1237, pages 29–41. Springer International Publishing, Cham, 2020. ISBN 9783030501457 9783030501464. doi: 10.1007/978-3-030-50146-4_3. URL http://link.springer.com/10.1007/978-3-030-50146-4_3.   D. Collingridge. The Social Control of Technology. St. Martin’s Press, 1980. ISBN 9780312731687. Google-Books-ID: hCSdAQAACAAJ. D. Collste, S. E. Cornell, J. Randers, J. Rockström, and P. E. Stoknes. Human well-being in the anthropocene: Limits to growth. Global Sustainability, 4:e30, 2021.   A. M. Colman. Anthropomorphism. A Dictionary of Psychology, 2008. Combahee River Collective. The Combahee River Collective Statement. 1977. URL https://americanstudies.yale.edu/sites/d   efault/files/files/Keyword%20Coalition_Readings.pdf. M. Comiter.",
+        "score": 0.3874024452060159,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 228
+      }
+    ]
+  }
+}

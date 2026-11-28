@@ -1,0 +1,66 @@
+{
+  "question_id": "S2-024",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 0.89,
+  "response": {
+    "id": "chatcmpl-7627d852-6eeb-41dd-b4a1-22027b519317",
+    "object": "chat.completion",
+    "created": 1795696964,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The human-AI performance meta-analysis aims to evaluate the effectiveness of human-AI systems by analyzing existing research, identifying areas of synergy, and guiding the development of more effective systems. In contrast, the model of levels of human interaction with automation provides a framework for selecting appropriate types and levels of automation in system design, considering human performance consequences as primary evaluative criteria."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1719,
+      "completion_tokens": 75,
+      "total_tokens": 1794
+    },
+    "contexts": [
+      {
+        "text": "The economic benefits that automation can provide, or are perceived to offer, also tend to focus public attention on the technical capabilities of automation.   In contrast to the voluminous technical literature on automa- tion, there is a small but growing research base examining the humancapabilities involved in work with automated systems [1]–[8]. This work has shown clearly that automation does not simply supplant human activity but rather changes it, often in   1083-4427/00$10.00 © 2000 IEEE   Authorized licensed use limited to: Oulu University. Downloaded on October 15,2026 at 14:02:14 UTC from IEEE Xplore. Restrictions apply.PARASURAMAN et al.: TYPES AND LEVELS OF HUMAN INTERACTION WITH AUTOMATION 287   ways unintended and unanticipated by the designers of automa- tion [8], and as a result poses new coordination demands on the human operator [7]. Until recently, however, these findings have not had much visibility or impact in engineering and de- sign circles. Examination of human performance issues is es- pecially important because modern technical capabilities now force system designers to consider some hard choices regarding what to automate and to what extent, given that there is little that cannot be automated. In the present paper we propose a model for types and levels of automation that provides a framework and an objective basis for making such choices.",
+        "score": 0.5490772596773089,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 1
+      },
+      {
+        "text": "It would thus facilitate the replica- tion, extension and synthesis of research in the field. For example, by applying advanced machine learning techniques on such a dataset, we could develop predictive models to guide the design of human–AI systems optimized for specific constraints and contexts. Additionally, it would provide a means to track progress in finding greater areas of human–AI synergy.   In conclusion, our results demonstrate that human–AI systems often perform worse than humans alone or AI alone. But our analysis also suggests promising directions for the future development of more effective human–AI systems. We hope that this work will help guide progress in developing such systems and using them to solve some of our most important problems in business, science and society.   Methods We conducted this meta-analysis in accord with the guidelines from Kitchenham55 on systematic reviews, and we followed the standards set forth by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses56.   Literature review Eligibility criteria. Per our preregistration (https://osf.io/wrq7c/?view_ only=b9e1e86079c048b4bfb03bee6966e560), we applied the fol- lowing criteria to select studies that fit our research questions. First, the paper needed to present an original experiment that evaluated some instance in which a human and an AI system worked together to perform a task.",
+        "score": 0.5291881666633915,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 6
+      },
+      {
+        "text": "Second, in proposing human performance benefits and costs as evaluative criteria for determining appropriate types   and levels of automation, we did not discuss how the relative benefits and costs should be weighed. Should the benefit (of a particular automation level) of balanced mental workload be outweighed by the cost of reduced situation awareness or increased likelihood of complacency? What is the relative weighting of the human performance costs we discussed in this paper, as well as of those we did not? Similarly, which is the most important of the several secondary evaluative criteria we have listed, such as automation reliability, costs of action outcomes, ease of system integration, efficiency/safety tradeoffs, manufacturing and operating costs, and liability? These are difficult issues to which there are no simple answers. Of course, as a qualitative model our approach is meant to provide a framework for design, not a set of quantitative methods. Nevertheless, one way forward might be to examine the possibility of formalizing the model. More generally, it would be desirable to have quantitative models that could inform automation design for human-machine systems [77]. Several computational models of human-automation interac- tion have been put forward very recently, including models based on expected value statistics [37], [78], task-load models [79], cognitive-system models [80], and a model based on state-transition networks [81] (for a recent review of these models, see [82]).",
+        "score": 0.527251979958586,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 9
+      },
+      {
+        "text": "Several computational models of human-automation interac- tion have been put forward very recently, including models based on expected value statistics [37], [78], task-load models [79], cognitive-system models [80], and a model based on state-transition networks [81] (for a recent review of these models, see [82]). As these and related models mature and are validated, it may be possible to improve automation design by supplementing the qualitative analysis presented here with quantitative modeling.   VI. CONCLUSIONS   Automation design is not an exact science. However, nei- ther does it belong in the realm of the creative arts, with suc- cessful design dependent upon the vision and brilliance of indi- vidual creative designers. (Although such qualities can certainly help the “look and feel” and marketability of the automated system—see [83]). Rather, automation design can be guided by the four-stage model of human-automation interaction we have proposed, along with the consideration of several evaluative cri- teria. We do not claim that our model offers comprehensive de- sign principles but a simple guide. The model can be used as a starting point for considering what types and levels of automa- tion should be implemented in a particular system. The model also provides a framework within which important issues rel- evant to automation design may be profitably explored.",
+        "score": 0.5226645548927012,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 9
+      },
+      {
+        "text": "286 IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS—PART A: SYSTEMS AND HUMANS, VOL. 30, NO. 3, MAY 2000   A Model for Types and Levels of Human Interaction with Automation   Raja Parasuraman, Thomas B. Sheridan, Fellow, IEEE, and Christopher D. Wickens   Abstract—Technical developments in computer hardware and software now make it possible to introduce automation into virtu- ally all aspects of human-machine systems. Given these technical capabilities, which system functions should be automated and to what extent? We outline a model for types and levels of automa- tion that provides a framework and an objective basis for making such choices. Appropriate selection is important because automa- tion does not merely supplant but changes human activity and can impose new coordination demands on the human operator. We pro- pose that automation can be applied to four broad classes of func- tions: 1) information acquisition; 2) information analysis; 3) de- cision and action selection; and 4) action implementation. Within each of these types, automation can be applied across a continuum of levels from low to high, i.e., from fully manual to fully automatic. A particular system can involve automation of all four types at dif- ferent levels. The human performance consequences of particular types and levels of automation constitute primary evaluative cri- teria for automation design using our model.",
+        "score": 0.522465542226425,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf"
+    ]
+  }
+}

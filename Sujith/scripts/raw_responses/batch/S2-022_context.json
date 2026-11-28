@@ -1,0 +1,41 @@
+{
+  "question_id": "S2-022",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.403,
+  "response": {
+    "query": "What different aspects of agent performance do SkillsBench and AstaBench measure?",
+    "contexts": [
+      {
+        "text": "In response, we present a set of benchmarking principles and a benchmark suite, built upon these principles, that overcomes the aforementioned limitations, along with open-source resources that enable more rigorous, comprehensive measurement. Specifically:   • We formalize principles for rigorously benchmarking agents (Appendix A), which address key limitations of current agent benchmark suites.   • Guided by our principles, we present AstaBench1 (Section 3), a more rigorous agent benchmark suite that is a holistic measure of scientific research, which exercises a broad spectrum of skills— including literature understanding, data understanding, planning, tool use, coding, and search—and comprises over 2400 problems spanning the full scientific discovery process and multiple scientific domains, including many problems based on real user requests from Asta,2 where we have deployed several of our agents for public use. It is easy to integrate new general agents with AstaBench, which provides a standardized task interface.   • AstaBench includes the powerful Asta Environment (Section 4), the first agent environment that enables controlled, reproducible evaluation with production-grade search tools for retrieving information from a large corpus of scientific literature.",
+        "score": 0.6369143387627711,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 2
+      },
+      {
+        "text": "AstaBench is the first major agent benchmark suite to come with standard environment and tools that enable controlled comparison of agents: the Asta Environment, the first scientific research environment for agents with realistic, controlled search tools. Alongside, we present the agent- baselines Agents Suite, a large suite of standardized agents, which we used to conduct experiments on AstaBench with 57 agents across 22 architectural classes. This revealed several interesting findings, most importantly that despite meaningful progress on certain individual aspects, agentic AI remains far from solving the challenge of scientific research assistance. We invite the community to make submissions to the AstaBench Leaderboard, which is powered by our agent-eval Agents Evaluation Toolkit.   This work opens up many exciting possibilities for the agentic AI, scientific research assistance, and automated scientific discovery communities. We are actively pushing the performance-cost frontiers in AstaBench and closing the gap for truly open agents by developing new agent techniques, tools, and open models specialized for scientific research. We are also enhancing agent abilities to manage complex context, from improving on Asta v0 simple orchestration techniques to handling long-duration tasks in complex research projects. We are continuing to research how to refine our LLM-as-a-judge grading procedures, especially for challenging scientific discovery tasks. We plan to develop fresh benchmark problems that use the latest scientific knowledge, which is contamination- resistant and past the training cut-off date of models.",
+        "score": 0.629453465690069,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 10
+      },
+      {
+        "text": "We believe this task is a useful complement to the many existing benchmarks that focus on more narrow problems in the research pipeline.   3 ASTABENCH: A HOLISTIC SCIENTIFIC RESEARCH BENCHMARK SUITE   We present AstaBench, the first benchmark suite for holistic evaluation of agents’ ability to perform scientific research. Crucially, our suite is reproducible even as science progresses, since it comes with the first realistic, reproducible search tools (Section 4). Our suite implements a new standard interface for agent benchmark suites and provides time-invariant cost reporting through the agent-eval Agents Evaluation Toolkit (Section 4.2)). As such, AstaBench is ready for use by new general agents such as those in our agent baselines suite (Section 4.3).   AstaBench comprises the following 11 benchmarks (summarized in Table 2, with full details in Appendix E and example inputs in Appendix H; note that AstaBench uses slightly modified versions of some of the cited datasets): PaperFindingBench tests an agent’s ability to handle challenging scientific search queries. LitQA2-FullText/LitQA2-FullText-Search (Skarlinski et al., 2024) measure an agent’s ability to answer questions and retrieve papers within the biomed- ical domain. ScholarQA-CS2 tests an agent’s ability to answer long-form scientific questions.",
+        "score": 0.6171268009859924,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 5
+      },
+      {
+        "text": "Recent benchmarks evaluate end-to-end agent capability across realistic environ- ments, including Terminal-Bench [Merrill et al., 2026], SWE-bench and follow-ons [Jimenez et al., 2024, Yang et al., 2024, 2025], AgentBench and web/GUI settings [Liu et al., 2023, Zhou et al., 2024b, Koh et al., 2024, Xie et al., 2024], and suites for tool-mediated workflows, execution feedback, or domain specialization [Yao et al., 2025, Trivedi et al., 2024, Yang et al., 2023, Chan et al., 2025, Zhang et al., 2024, Zhuo et al., 2025, Austin et al., 2021, Ye et al., 2025]. These benchmarks measure fixed- agent task completion. SKILLSBENCH instead measures augmentation efficacy via paired evaluation.   Procedural augmentation and tool use.",
+        "score": 0.616227303517038,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 9
+      },
+      {
+        "text": ".   • We also introduce the agent-eval Agents Evaluation Toolkit3 (Section 4.2), which enables defining a benchmark suite and leaderboard with time-invariant cost accounting using model usages logged by Inspect (UK AI Security Institute, 2024), a standard agent evaluation framework that provides broad model and evaluation compatibility.   • We introduce AstaBench Leaderboard4 built using this Toolkit. It’s the first agent leaderboard to properly account for confounding variables such as the tools used by the agent and inference cost.   1https://github.com/allenai/asta-bench 2https://asta.allen.ai 3https://github.com/allenai/agent-eval 4https://allenai.org/asta/leaderboard   2         https://github.com/allenai/asta-bench        https://asta.allen.ai        https://github.com/allenai/agent-eval        https://allenai.org/asta/leaderboardPublished as a conference paper at ICLR 2026   Table 1: AstaBench improves over existing agent benchmark suites in several ways. It tests holistic scientific reasoning (i.e., a broad spectrum of task types and across more than one scientific domain). Many of its problems are inspired by actual user requests to our deployed Asta agents. Its standard tool environment isolates core agentic abilities (e.g., planning, tool-calling, etc.) from information access.",
+        "score": 0.6115937314290535,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 2
+      }
+    ]
+  }
+}
